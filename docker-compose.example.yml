@@ -1,0 +1,31 @@
+# One service per camera. This is for `adoption.mode: token`: the bridge only makes outgoing connections, so it needs
+# no address of its own, no published ports and no capabilities.
+services:
+  camera-bridge:
+    build: .
+    image: reolink-protect-camera-bridge:local
+    container_name: camera-bridge
+    network_mode: host                    # so Protect sees the host's own address, not a Docker one
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g                         # normally up to about 400 MB with a 4608x1728 H.265 camera
+    pids_limit: 256
+    volumes:
+      - ./state:/state                    # mode 0700, owner 10002:10002
+      - ./config.yaml:/config/config.yaml:ro
+    secrets: [camera_password, adoption_token]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+secrets:                                  # both files must exist and be readable by 10002; the token may be empty
+  camera_password: {file: ./secrets/camera_password}
+  adoption_token: {file: ./secrets/adoption_token}
+
+# For `adoption.mode: discover`, bind_ip must be an extra address on the host that nothing else uses on 443, and the
+# service needs these instead (no-new-privileges must go, because it disables the file capability):
+#    cap_add: [NET_BIND_SERVICE]
+#    entrypoint: [python3-listen, -m, reolink_protect_camera_bridge]
+#    command: [run]

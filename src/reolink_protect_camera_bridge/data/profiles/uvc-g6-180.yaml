@@ -1,0 +1,30 @@
+# Assembled from Ubiquiti's fingerprint list (sysid), its firmware catalogue (platform, version) and a G6 Entry on the
+# same firmware (build). Adopted and tested with Protect 7.4.119.
+name: uvc-g6-180
+model: UVC G6 180
+sysid: 0xa60d
+platform: sav539gp
+firmware: 5.6.25
+firmware_build: e213b15.261116.1122
+hwrev: 3
+discovery_extra:                  # model-wide discovery fields: type -> hex, as real UniFi cameras send
+  0x2C: "03"
+  0x3B: "00000000"
+hello_extra: {isDoorbellSeries: false}
+features:                         # videoCodecs, mic and audioCodecs are set from the real camera
+  aec: []
+  audioStyle: [nature]
+  hdr: false
+  ledIR: false
+  ledStatus: false
+  motionDetect: [enhanced]
+  privacyMask: false
+  ptz: false
+  smartDetect: [person, vehicle, animal]
+  smartDetectTypes: [person, vehicle, animal]
+  smartDetectAudioTypes: []
+  speaker: false
+  videoMode: [default]
+  # Smaller sizes the model offers. If Protect asks for one, we log that and keep copying the source.
+  maxScaleDownLevel: 2
+  downScaleResolutions: [[3840, 2160], [2688, 1512], [1920, 1080]]

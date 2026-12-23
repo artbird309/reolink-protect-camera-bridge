@@ -1,0 +1,32 @@
+# Identity Protect sees. Model only: nothing about the source camera belongs here.
+# Values: reolink-unifi-protect (deploy/docker-compose.yml, unifi/cams/base.py), which runs as this model.
+name: uvc-g5-pro
+model: UVC G5 Pro
+sysid: 0xa598                     # what Protect recognises the model by
+platform: sav837gw
+# Never above the newest version in the console's own catalogue: Protect then "updates" the camera in a loop.
+# Overridable with `firmware:` in the config. Newest from Ubiquiti on 2026-12-17: 5.6.29.
+firmware: 5.5.45
+firmware_build: 92ebf37.260724.1639
+hwrev: 19
+discovery_extra:                  # model-wide discovery fields: type -> hex, as real UniFi cameras send
+  0x2C: "03"
+  0x3B: "00000000"
+hello_extra: {isGen5s: true, isDoorbellSeries: false}
+features:                         # videoCodecs, mic and audioCodecs are set from the real camera
+  aec: []
+  audioStyle: [nature]
+  hdr: false
+  ledIR: false
+  ledStatus: false
+  motionDetect: [enhanced]
+  privacyMask: false
+  ptz: false
+  smartDetect: [person, vehicle, animal]
+  smartDetectTypes: [person, vehicle, animal]
+  smartDetectAudioTypes: []
+  speaker: false
+  videoMode: [default]
+  # Smaller sizes the model offers. If Protect asks for one, we log that and keep copying the source.
+  maxScaleDownLevel: 2
+  downScaleResolutions: [[3840, 2160], [2688, 1512], [1920, 1080]]

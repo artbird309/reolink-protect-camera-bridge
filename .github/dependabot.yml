@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: uv              # pyproject.toml and uv.lock
+    directory: /
+    schedule: {interval: monthly}
+    groups:
+      python: {patterns: ["*"]}
+  - package-ecosystem: docker          # the images in Dockerfile
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      images: {patterns: ["*"]}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}

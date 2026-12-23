@@ -1,0 +1,25 @@
+# A model without smart detections of its own, which is what Protect pairs with an AI Port. Adopted and paired with
+# Protect 7.4.119.
+# Values: Ubiquiti's fingerprint list (sysid) and firmware catalogue (platform, version, 2026-12-22).
+name: uvc-g3-pro
+model: UVC G3 Pro
+sysid: 0xa532
+platform: s2l
+firmware: 4.75.66
+firmware_build: "0000000.260408.1141"   # made up from the release time: the real build id isn't published
+hwrev: 0
+hello_extra: {isDoorbellSeries: false}
+features:                         # videoCodecs, mic and audioCodecs are set from the real camera
+  aec: []
+  audioStyle: [nature]
+  hdr: false
+  ledIR: false
+  ledStatus: false
+  motionDetect: [enhanced]
+  privacyMask: false
+  ptz: false
+  smartDetect: []
+  smartDetectTypes: []
+  smartDetectAudioTypes: []
+  speaker: false
+  videoMode: [default]

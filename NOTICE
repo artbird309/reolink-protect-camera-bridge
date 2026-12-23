@@ -1,0 +1,85 @@
+reolink-protect-camera-bridge
+Unofficial: not affiliated with, endorsed by, or sponsored by Ubiquiti Inc. or Reolink. Contains no vendor firmware.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software from the projects below. Modified files say so at the top; data/settings.json can't,
+so it is noted below.
+
+g6emu (https://github.com/andrevus/g6emu), Apache License 2.0, commit 943d0ff
+  Adapted: avc.py, avclient.py, device.py, discovery.py, feed.py, flv.py, hevc.py, identity.py, mgmt.py, profiles.py,
+  settings.py, stream.py, tls.py, tlv.py. data/settings.json is derived from its
+  data/g6_entry_replies.json, with changed values.
+
+Its NOTICE file reads:
+
+  | g6emu: unofficial UniFi Protect G6 Entry emulator.
+  | Licensed under the Apache License, Version 2.0.
+  | 
+  | Not affiliated with, endorsed by, or sponsored by Ubiquiti Inc. Contains no vendor
+  | firmware or proprietary binaries.
+  | 
+  | Portions (discovery responder, Ubiquiti OUI list) are adapted from Keystone
+  | (https://github.com/seeARMS/keystone), Apache-2.0.
+  | Stream framing helpers (src/g6emu/avc.py) are adapted from Keystone's aiport_flv.py, Apache-2.0.
+  | The optional `detect` extra installs Keystone itself (Apache-2.0) and uses its AI Port detection
+  | pipeline as a library; none of that code is copied into this repository.
+  | 
+  | src/g6emu/hevc.py is adapted from reolink-unifi-protect
+  | (https://github.com/thecrazymonkey/reolink-unifi-protect), MIT License,
+  | Copyright (c) 2023 Keshav Varma:
+  | 
+  |   Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+  |   and associated documentation files (the "Software"), to deal in the Software without restriction,
+  |   including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  |   sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  |   furnished to do so, subject to the following conditions: The above copyright notice and this
+  |   permission notice shall be included in all copies or substantial portions of the Software.
+  |   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+  | 
+  | Protocol facts also come from rjmotion/pyunifiwire's SPEC.md (MIT).
+
+Keystone (https://github.com/seeARMS/keystone), Apache License 2.0
+  Adapted by way of g6emu: discovery responder, device certificate, H.264 framing, control link.
+  Copyright 2026 Keystone Contributors. Its NOTICE says that control.py, worker.py, aiport.py and tls.py are adapted
+  from Olli0103/unifi-protect-local-ai (https://github.com/Olli0103/unifi-protect-local-ai), Apache License 2.0, and
+  modified for Keystone. tls.py, mgmt.py and avclient.py here descend from those files.
+
+reolink-unifi-protect (https://github.com/woutersteegers/reolink-unifi-protect), MIT License
+  Adapted by way of g6emu: hevc.py, and the clock-sync tag and trailer in flv.py. The model values in
+  data/profiles/uvc-g5-pro.yaml, the event messages in detections.py and the meaning of the box types in baichuan.py
+  come from it too. Copyright (c) 2023 Keshav Varma; modifications (c) 2026 Wouter Steegers; further
+  modifications (c) 2026 andy83-projects. License: the MIT License below.
+  It started from unifi-cam-proxy (https://github.com/keshavdv/unifi-cam-proxy), MIT License, by Keshav Varma.
+
+pyunifiwire (https://github.com/rjmotion/pyunifiwire) and finch (https://github.com/rjmotion/finch), MIT License
+  hevc.py here descends from their H.265 code by way of reolink-unifi-protect and g6emu.
+  Copyright (c) 2026 flock contributors. License: the MIT License below.
+
+nodelink-js (https://github.com/apocaliss92/nodelink-js), MIT License
+  Adapted: the box decoder in baichuan.py (decode_boxes), rewritten in Python. The sample picture header in
+  tests/test_baichuan.py is copied from its tests. The rest of baichuan.py uses protocol facts from it.
+  Copyright (c) 2026 apocaliss92. License: the MIT License below.
+
+The MIT License, for the MIT projects above, each with its own copyright line:
+  
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+  
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+
+Protocol facts, no code copied:
+  reolink_aio (https://github.com/starkillerOG/reolink_aio), MIT License, Copyright (c) 2023 starkillerOG: onvif.py,
+  baichuan.py.

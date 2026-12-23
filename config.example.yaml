@@ -1,0 +1,58 @@
+# Copy to config.yaml. All addresses here are placeholders.
+name: Example camera              # Protect may show the model's name instead: rename the camera there
+controller: 192.0.2.1             # the console running Protect; nothing else is trusted or contacted
+
+adoption:
+  mode: token                     # the camera dials out to the console; nothing listens here
+  # From https://<console>/proxy/protect/api/cameras/manage-payload, logged in as an admin. Good for about 60
+  # minutes, and only needed until the camera is adopted. The bare token or the page's whole JSON both work.
+  token_file: /run/secrets/adoption_token
+  # mode: discover                # click-to-adopt instead: listens on 443/tcp and 10001/udp of bind_ip
+# bind_ip: 192.0.2.10             # required for discover: its own address. For token: the host's address by default
+
+camera:
+  host: 192.0.2.20
+  port: 554
+  onvif_port: 8000                # for `listen` and `detections`
+  # type: reolink                 # generic for any other brand: RTSP video and sound only, no detections. It only sets
+                                  # the defaults of video, detections and boxes, which can also be set one by one:
+  # video: reolink                # video and sound from port 9000. Or rtsp, where a Reolink holds its video back, so that
+                                  # boxes run ahead of it
+  # detections: onvif             # pass the camera's own detections to Protect (Reolink's event names). Or none
+  # event_names:                  # further ONVIF events that mean one of these, for a camera that uses other names than
+  #   person: [HumanDetect]       # Reolink. `listen` shows what yours sends: the word after `onvif:`. It must have
+  #   vehicle: [CarDetect]        # active=True or False there, not None
+  #   animal: [PetDetect]
+  # boxes: reolink                # where they are, from port 9000. Needs detections: onvif. Or none
+  # boxes_late: 0                 # raise it if close-ups show where someone just was: how many pictures the camera's
+                                  # boxes trail its video, 0 to 15. Reolink Duo Floodlight PoE: 3
+  # updates_per_second: 3          # how often Protect gets a moving box, 1 to 10; never more than the camera sends
+  # event_hold_s: 15              # an event ends this many seconds after the camera last saw anything, 2 to 120
+  # audio: auto                   # copy the sound if Protect can use it as it is (16 kHz mono AAC). If not, video: rtsp
+                                  # converts it, and video: reolink leaves it out. Or: convert (needs video: rtsp), none
+  # baichuan_port: 9000
+  main_path: Preview_01_main      # always copied, never re-encoded. With video: reolink these two only serve to read the
+                                  # codec and size at the start, and must be Reolink's names for its first picture
+  sub_path: Preview_01_sub        # for Medium and Low; leave out to use the main stream for them too
+  username: viewer
+  password_file: /run/secrets/camera_password   # the password exactly as typed, nothing escaped
+  # password_env: CAMERA_PASSWORD               # instead of the file; also list it under environment: in
+                                              # docker-compose.yml, and mind $ in .env files
+
+profile: uvc-g6-180               # the UniFi model Protect sees, here a wide one. Or uvc-g5-pro for a normal single-lens
+                                  # camera, uvc-g3-pro (no smart detections: for an AI Port), or a path to your own
+                                  # file. To change it later, edit it here and restart the bridge
+# firmware: 5.6.31                # never above the newest version Protect itself offers for the model.
+                                  # If Protect has since updated the camera to a newer one, that one is used
+# reencode_sub_h265: true         # only if Protect refuses an H.264 sub stream next to an H.265 main stream
+# overrides:                      # only if ffprobe reads the stream wrong
+#   main: {codec: h265, width: 4608, height: 1728, fps: 20}
+#   sub: {codec: h264, width: 1536, height: 576, fps: 15}
+# announce_port: 10001            # discover only: also send discovery straight to the console until adopted
+# state_dir: /state               # identity, keys, certificate pins and the log of detections
+# console:
+#   control_port: 7442
+#   stream_port: 7550
+#   snapshot_ports: [7444, 6666]
+#   fingerprints: {7442: "<sha256>", 7444: "<sha256>", 6666: "<sha256>"}   # otherwise pinned at the first contact
+log_level: info

@@ -1,0 +1,24 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: ghcr.io/astral-sh/uv:python3.14-trixie-slim  # like the image's base, so the tests use the same ffmpeg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: apt-get update && apt-get install -y --no-install-recommends ffmpeg
+      - run: uv sync --locked  # fails if uv.lock doesn't match pyproject.toml
+      - run: uv run ruff check src tests
+      - run: uv run ty check src
+      - run: uv run pytest
