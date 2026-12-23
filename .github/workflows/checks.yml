@@ -12,7 +12,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    container: ghcr.io/astral-sh/uv:python3.14-trixie-slim  # like the image's base, so the tests use the same ffmpeg
+    container: ghcr.io/astral-sh/uv:python3.15-trixie-slim  # like the image's base, so the tests use the same ffmpeg
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
