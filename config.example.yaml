@@ -42,6 +42,8 @@ camera:
 profile: uvc-g6-180               # the UniFi model Protect sees, here a wide one. Or uvc-g5-pro for a normal single-lens
                                   # camera, uvc-g3-pro (no smart detections: for an AI Port), or a path to your own
                                   # file. To change it later, edit it here and restart the bridge
+                                  # For faces from an AI Key, pick uvc-g5-pro (also for a wide camera). In our tests with
+                                  # Keystone's (0.1.15, Protect 7.4) they didn't reach Protect with uvc-g6-180
 # firmware: 5.6.31                # never above the newest version Protect itself offers for the model.
                                   # If Protect has since updated the camera to a newer one, that one is used
 # reencode_sub_h265: true         # only if Protect refuses an H.264 sub stream next to an H.265 main stream
