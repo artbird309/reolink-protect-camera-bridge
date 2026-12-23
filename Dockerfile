@@ -1,7 +1,7 @@
 # Both images are pinned by digest. uv is only used during the build and isn't in the finished image.
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM python:3.14-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+FROM python:3.15-slim-trixie@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 
 # ffmpeg comes from Debian. For its security updates, rebuild now and then with `docker compose build --no-cache`:
 # a normal build reuses this layer with the old version. 6.1 or newer is needed for H.265 in FLV.
