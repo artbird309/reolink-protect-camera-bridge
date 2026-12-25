@@ -47,7 +47,6 @@ sudo install -d -m 0700 -o 10002 -g 10002 state secrets   # the user inside the 
 sudo install -m 0600 -o 10002 -g 10002 /dev/null secrets/camera_password
 sudo install -m 0600 -o 10002 -g 10002 /dev/null secrets/adoption_token
 sudo nano secrets/camera_password                         # the password exactly as it is
-docker compose build
 docker compose run --rm camera-bridge check               # reads the camera; doesn't contact Protect
 sudo nano secrets/adoption_token                          # how to get it: "Adoption" below. Lasts about 60 minutes
 docker compose up -d
@@ -55,9 +54,11 @@ docker compose up -d
 
 `config.example.yaml` documents every setting. Codec, size and frame rate are read from the camera. `listen` and `boxes` in place of `check` log what the camera reports over ONVIF, and the boxes a Reolink sends.
 
-To update: `git pull && docker compose build && docker compose up -d`. Your `config.yaml`, `state/` and `secrets/` stay as they are.
+To update: `docker compose pull && docker compose up -d`. Your `config.yaml`, `state/` and `secrets/` stay as they are.
 
-For ffmpeg's security updates, run `docker compose build --no-cache && docker compose up -d` now and then: a normal build keeps the old version.
+`latest` is the newest version, rebuilt every month for Debian's and ffmpeg's updates. To stay on one version, use its tag, such as `0.1.0`. The image is for Intel and AMD machines (amd64).
+
+To build it yourself, use `build: .` in place of `image` in `docker-compose.yml`, and update with `git pull && docker compose build --no-cache && docker compose up -d`.
 
 To remove it: remove the camera in Protect, run `docker compose down`, then `sudo rm -r state secrets`.
 
@@ -91,4 +92,4 @@ ffmpeg gets the RTSP login on stdin, so it never shows in `ps`. The password is 
 
 Want to help or change the code? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Licenses: `LICENSE`, `NOTICE`. A built image also contains Debian's ffmpeg (GPL), so publishing one has its own duties.
+Licenses: `LICENSE`, `NOTICE`. The image also contains Python and Debian packages under their own licenses, including ffmpeg (GPL). Debian has their source on [snapshot.debian.org](https://snapshot.debian.org/).

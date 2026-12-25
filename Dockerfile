@@ -3,11 +3,13 @@ FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada
 
 FROM python:3.15-slim-trixie@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 
-# ffmpeg comes from Debian. For its security updates, rebuild now and then with `docker compose build --no-cache`:
-# a normal build reuses this layer with the old version. 6.1 or newer is needed for H.265 in FLV.
+# ffmpeg comes from Debian. The published image is rebuilt every month for the updates to it and to the rest of Debian.
+# If you build your own, do that now and then with `--no-cache`: a normal build reuses this layer with the old versions.
+# ffmpeg 6.1 or newer is needed for H.265 in FLV.
 # python3-listen is a copy with the capability to listen on 443, which only `adoption.mode: discover` needs. It is a
 # separate file because a program with a file capability can't start at all in a container that drops it.
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends ffmpeg libcap2-bin \
     && cp "$(readlink -f "$(command -v python3)")" /usr/local/bin/python3-listen \
     && setcap cap_net_bind_service=+ep /usr/local/bin/python3-listen \

@@ -2,8 +2,8 @@
 # no address of its own, no published ports and no capabilities.
 services:
   camera-bridge:
-    build: .
-    image: reolink-protect-camera-bridge:local
+    image: ghcr.io/artbird309/reolink-protect-camera-bridge:latest   # or one version, such as :0.1.0
+    # build: .                            # to build it yourself: use this line instead of `image`
     container_name: camera-bridge
     network_mode: host                    # so Protect sees the host's own address, not a Docker one
     restart: unless-stopped
